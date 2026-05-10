@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EscrowSol - Secure Web3 Escrow</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-dark text-light hero-bg">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-glass border-bottom border-secondary fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-gradient" href="index.html">EscrowSol</a>
+        </div>
+    </nav>
+
+    <div class="container d-flex align-items-center justify-content-center min-vh-100 mt-5 pt-5">
+        <div class="row w-100">
+            <div class="col-md-6 d-flex flex-column justify-content-center">
+                <h1 class="display-4 fw-bold mb-4">Trustless <span class="text-gradient">Agreements</span></h1>
+                <p class="lead text-muted mb-4">The ultimate hybrid platform combining the ease of Web2 with the uncompromised security of Solana Web3 smart contracts.</p>
+                <div class="d-flex gap-3">
+                    <button class="btn btn-primary btn-lg" onclick="showLogin()">Login</button>
+                    <button class="btn btn-outline-light btn-lg" onclick="showRegister()">Register</button>
+                </div>
+            </div>
+            <div class="col-md-6 mt-5 mt-md-0">
+                <div class="card glass-card p-4 shadow-lg border-0" id="auth-card">
+                    <!-- Login Form -->
+                    <div id="login-form">
+                        <h3 class="mb-4 fw-bold">Welcome Back</h3>
+                        <form id="form-login">
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Email address</label>
+                                <input type="email" class="form-control bg-dark text-light border-secondary" id="login-email" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label text-muted">Password</label>
+                                <input type="password" class="form-control bg-dark text-light border-secondary" id="login-password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 mb-3">Login</button>
+                        </form>
+                    </div>
+
+                    <!-- Register Form (Hidden initially) -->
+                    <div id="register-form" class="d-none">
+                        <h3 class="mb-4 fw-bold">Create Account</h3>
+                        <form id="form-register">
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Full Name</label>
+                                <input type="text" class="form-control bg-dark text-light border-secondary" id="reg-name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Email address</label>
+                                <input type="email" class="form-control bg-dark text-light border-secondary" id="reg-email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Password</label>
+                                <input type="password" class="form-control bg-dark text-light border-secondary" id="reg-password" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Role</label>
+                                <select class="form-select bg-dark text-light border-secondary" id="reg-role">
+                                    <option value="client">Client</option>
+                                    <option value="freelancer">Freelancer</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 mb-3">Register</button>
+                        </form>
+                    </div>
+                    <div id="auth-alert" class="alert d-none mt-3" role="alert"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap & Custom JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        function showLogin() {
+            document.getElementById('register-form').classList.add('d-none');
+            document.getElementById('login-form').classList.remove('d-none');
+        }
+        function showRegister() {
+            document.getElementById('login-form').classList.add('d-none');
+            document.getElementById('register-form').classList.remove('d-none');
+        }
+        
+        // Redirect if already logged in
+        if (localStorage.getItem('token')) {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+</html>

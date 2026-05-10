@@ -1,0 +1,73 @@
+:root {
+    --primary-gradient: linear-gradient(135deg, #00ffa3 0%, #03e1ff 100%);
+    --bg-dark: #0a0e17;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body.hero-bg {
+    background-color: var(--bg-dark);
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(0, 255, 163, 0.08), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(3, 225, 255, 0.08), transparent 25%);
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+
+.text-gradient {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.bg-glass {
+    background: rgba(10, 14, 23, 0.8) !important;
+    backdrop-filter: blur(10px);
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary {
+    background: var(--primary-gradient);
+    border: none;
+    color: #000;
+    font-weight: 600;
+    transition: opacity 0.2s ease;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+    color: #000;
+}
+
+.form-control, .form-select {
+    background-color: rgba(0, 0, 0, 0.2) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: #fff !important;
+}
+
+.form-control:focus, .form-select:focus {
+    box-shadow: 0 0 0 0.25rem rgba(0, 255, 163, 0.25) !important;
+    border-color: #00ffa3 !important;
+}
+
+.table-borderless th, .table-borderless td {
+    border: none !important;
+    background: transparent !important;
+    color: #fff;
+}
+
+.table-hover tbody tr:hover td {
+    background: rgba(255,255,255,0.05) !important;
+}

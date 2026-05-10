@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-dark: #0a0e17;
+  --bg-darker: #05070a;
+  --accent-mint: #00ffa3;
+  --accent-blue: #03e1ff;
+  --text-primary: #ffffff;
+  --text-muted: #94a3b8;
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --primary-gradient: linear-gradient(135deg, var(--accent-mint) 0%, var(--accent-blue) 100%);
+  --shadow-glow: 0 0 20px rgba(0, 255, 163, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-dark);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(0, 255, 163, 0.05), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(3, 225, 255, 0.05), transparent 40%);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+}
+
+.text-gradient {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glassmorphism */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 255, 163, 0.2);
+}
+
+/* Buttons */
+.btn-premium {
+  background: var(--primary-gradient);
+  border: none;
+  color: var(--bg-dark);
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.btn-premium:hover {
+  transform: scale(1.02);
+  filter: brightness(1.1);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-outline-premium {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  padding: 12px 24px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-outline-premium:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--accent-mint);
+}
+
+/* Form Styling */
+label {
+  display: block !important;
+  margin-bottom: 0.75rem !important;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.form-control-premium {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  color: white;
+  padding: 12px 14px;
+  width: 100%;
+  min-height: 3rem;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.form-control-icon {
+  padding-left: 3rem !important;
+}
+
+.form-control-premium:focus {
+  outline: none;
+  border-color: var(--accent-mint);
+  box-shadow: 0 0 0 3px rgba(0, 255, 163, 0.1);
+}
+
+/* Navbar */
+.navbar-glass {
+  background: rgba(10, 14, 23, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 0.5rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Table */
+.premium-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+  margin: 2rem 0;
+}
+
+.premium-table th {
+  padding: 8px 12px;
+  text-align: left;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.8rem;
+}
+
+.premium-table tr td {
+  background: var(--glass-bg);
+  padding: 10px 12px;
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.premium-table tr td:first-child {
+  border-left: 1px solid var(--glass-border);
+  border-radius: 12px 0 0 12px;
+}
+
+.premium-table tr td:last-child {
+  border-right: 1px solid var(--glass-border);
+  border-radius: 0 12px 12px 0;
+}

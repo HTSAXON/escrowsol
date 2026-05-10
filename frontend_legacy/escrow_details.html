@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escrow Details - EscrowSol</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-dark text-light hero-bg">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-glass border-bottom border-secondary fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-gradient" href="dashboard.html">EscrowSol</a>
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-primary btn-sm" id="btn-connect-wallet" onclick="connectPhantom()">Connect Phantom</button>
+                <a href="dashboard.html" class="btn btn-outline-light btn-sm">Back</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-5">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="card glass-card border-0 p-4 shadow-lg mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="fw-bold m-0">Escrow #<span id="detail-id"></span></h3>
+                        <span id="detail-status" class="badge bg-secondary fs-6">Loading...</span>
+                    </div>
+                    
+                    <div class="row mb-4">
+                        <div class="col-6">
+                            <p class="text-muted mb-1">Amount</p>
+                            <h4 class="fw-bold"><span id="detail-amount"></span> SOL</h4>
+                        </div>
+                        <div class="col-6 text-end">
+                            <p class="text-muted mb-1">Deadline</p>
+                            <h5 id="detail-deadline"></h5>
+                        </div>
+                    </div>
+
+                    <div id="action-area" class="d-flex gap-3 mt-4">
+                        <!-- Action buttons injected via JS based on role and status -->
+                    </div>
+                    <div id="detail-alert" class="alert d-none mt-3" role="alert"></div>
+                </div>
+
+                <!-- Submit Work Card (hidden by default) -->
+                <div class="card glass-card border-0 p-4 shadow-lg d-none" id="submit-work-card">
+                    <h5 class="fw-bold mb-3">Submit Work</h5>
+                    <form id="form-submit-work">
+                        <div class="mb-3">
+                            <label class="form-label text-muted">GitHub PR or File Link</label>
+                            <input type="url" class="form-control bg-dark text-light border-secondary" id="submit-link" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Notes</label>
+                            <textarea class="form-control bg-dark text-light border-secondary" id="submit-notes" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Submit to Client</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Web3.js -->
+    <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            requireAuth();
+            
+            // Mock load details (In reality, fetch from /api/escrow/:id)
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = urlParams.get('id');
+            document.getElementById('detail-id').innerText = id || '1';
+            document.getElementById('detail-status').innerText = 'Created';
+            document.getElementById('detail-status').className = 'badge bg-warning text-dark fs-6';
+            document.getElementById('detail-amount').innerText = '5.0';
+            document.getElementById('detail-deadline').innerText = '2026-05-10';
+
+            setupActionArea('created'); // mock status
+        });
+
+        function setupActionArea(status) {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const actionArea = document.getElementById('action-area');
+            const submitCard = document.getElementById('submit-work-card');
+            actionArea.innerHTML = '';
+            
+            if (user.role === 'client') {
+                if (status === 'created') {
+                    actionArea.innerHTML = `<button class="btn btn-primary flex-grow-1" onclick="fundEscrowMock()">Fund Escrow (Web3)</button>`;
+                } else if (status === 'submitted') {
+                    actionArea.innerHTML = `<button class="btn btn-success flex-grow-1" onclick="completeEscrowMock()">Mark Completed & Release Funds</button>
+                                            <button class="btn btn-outline-danger" onclick="refundEscrowMock()">Dispute / Refund</button>`;
+                }
+            } else if (user.role === 'freelancer') {
+                if (status === 'funded') {
+                    submitCard.classList.remove('d-none');
+                }
+            }
+        }
+    </script>
+</body>
+</html>

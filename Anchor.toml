@@ -1,0 +1,23 @@
+[toolchain]
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.devnet]
+escrow_sol = "CoN7HeRG3i7aF2W2jKMuqXDEay37gNEWo7SqpXyrnLvT"
+
+[programs.localnet]
+escrow_sol = "DWvM9LCk1LZkSc1Ep97iU9woKTVkbXjeUhapi1rXjHvA"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/id.json"
+
+[workspace]
+members = ["programs/escrow_sol"]
+
+[scripts]
+test = "bash -c 'cd programs/escrow_sol && cargo test-sbf'"
+
+[hooks]

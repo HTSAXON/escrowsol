@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = [
+    "programs/escrow_sol",
+    "backend",
+]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+overflow-checks = true
